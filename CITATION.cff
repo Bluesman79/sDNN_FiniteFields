@@ -6,6 +6,10 @@ authors:
   - family-names: Angelakis
     given-names: Athanasios
 version: "1.0.0"
+date-released: 2026-12-28
+repository-code: "https://github.com/Bluesman79/sDNN_FiniteFields"
+url: "https://github.com/Bluesman79/sDNN_FiniteFields/releases/tag/v1.0.0"
+commit: "d8fc75b8ebb745529e997d9cb3d372ccad750d7e"
 license: MIT
 abstract: >-
   CPU experiments for learning hidden linear coordinates in synthetic
