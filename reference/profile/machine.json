@@ -1,0 +1,6 @@
+{
+  "processor": "AMD Ryzen 9 3950X 16-Core Processor",
+  "workers": 1,
+  "python": "3.10.22",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0"
+}

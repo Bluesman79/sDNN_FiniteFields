@@ -1,0 +1,71 @@
+statistic,value,unit
+dense_large crossed lower,20.5715523174,percentage points
+dense_large crossed upper,23.2166063654,percentage points
+dense_small crossed lower,18.7924939501,percentage points
+dense_small crossed upper,22.0643329211,percentage points
+both crossed lower,19.7072398839,percentage points
+both crossed upper,22.4508969958,percentage points
+Fresh maps with four nonzero entries,64,count
+Two-sided sign probability,1.08420217249e-19,probability
+Start+Neutral minus Neutral mean_pp,20.71171722332793,percentage points
+Start+Neutral minus Neutral lo,18.917567058474155,percentage points
+Start+Neutral minus Neutral hi,22.39970646005809,percentage points
+Both minus Moves mean_pp,21.16165933520477,percentage points
+Both minus Moves lo,19.62011398211057,percentage points
+Both minus Moves hi,22.697578253082472,percentage points
+Moves minus Neutral mean_pp,-0.002703449688057691,percentage points
+Moves minus Neutral lo,-0.03130064469314117,percentage points
+Moves minus Neutral hi,0.026140568365931382,percentage points
+Start minus Random mean_pp,20.263249486422737,percentage points
+Start minus Random lo,18.55543028743422,percentage points
+Start minus Random hi,21.937220594729986,percentage points
+Start+Neutral minus Start mean_pp,0.4928417533805549,percentage points
+Start+Neutral minus Start lo,-0.4087209073864961,percentage points
+Start+Neutral minus Start hi,1.442446284528018,percentage points
+"Aligned vs native start under neutral moves, wins",64,count
+Field fits,448,count
+Field replays,192,count
+Adam observed mean,50.168749999999996,percent
+Adam observed sd,2.3507428748146966,percentage points
+Adam latent mean,88.303125,percent
+Adam latent sd,10.082421741556102,percentage points
+Adam latent_minus_observed mean,38.134375,percentage points
+Adam latent_minus_observed lo,35.556171875000004,percentage points
+Adam latent_minus_observed hi,40.456445312499994,percentage points
+Adam latent_minus_observed minimum,2.1999999999999957,percentage points
+Adam latent_minus_observed maximum,49.7,percentage points
+Real-valued fits,128,count
+Adam latent wins,64,count
+XOR q=127 exact at n=128,27,count
+XOR q=251 exact at n=128,22,count
+XOR q=257 exact at n=128,22,count
+XOR q=509 exact at n=128,8,count
+XOR simultaneous lower bound at n=16,0,probability
+XOR simultaneous lower bound at n=32,0,probability
+XOR simultaneous lower bound at n=64,0,probability
+XOR simultaneous lower bound at n=96,0,probability
+XOR simultaneous lower bound at n=128,0,probability
+XOR simultaneous lower bound at n=192,0,probability
+XOR simultaneous lower bound at n=256,0,probability
+XOR simultaneous lower bound at n=384,0,probability
+XOR simultaneous lower bound at n=512,0,probability
+XOR simultaneous lower bound at n=768,0,probability
+XOR simultaneous lower bound at n=1024,0.9574872966301835,probability
+XOR simultaneous lower bound at n=1500,0.9574872966301835,probability
+XOR simultaneous lower bound at n=2000,0.9574872966301835,probability
+L1 ball q=5 d=8 axis recovery n=384,4,count
+L1 ball q=5 d=8 axis recovery n=512,13,count
+L1 ball q=5 d=8 axis recovery n=768,16,count
+L1 ball q=5 d=8 test SD,0.513933896579023,percentage points
+L1 ball q=5 d=8 at limit with all axes,16,count
+L1 ball q=5 d=8 population limit (%),77.07443200,percent
+L1 ball all axes at final budget,256,count
+L1 ball exact limit at final budget,181,count
+L2 ball q=5 d=8 axis recovery n=384,4,count
+L2 ball q=5 d=8 axis recovery n=512,12,count
+L2 ball q=5 d=8 axis recovery n=768,16,count
+L2 ball q=5 d=8 test SD,0.6651207965008977,percentage points
+L2 ball q=5 d=8 at limit with all axes,16,count
+L2 ball q=5 d=8 population limit (%),72.65894400,percent
+L2 ball all axes at final budget,256,count
+L2 ball exact limit at final budget,164,count

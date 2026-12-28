@@ -1,0 +1,8 @@
+method,initial,basis,test_pct,full_pct,full_sd_pp,crossings
+Native,S,I,49.95,50.12,0.39,0
+Moves,S,M,49.84,50.07,0.17,0
+Neutral,S,Q_0,49.83,50.07,0.16,0
+Start,SM,I,70.24,70.29,7.19,18
+Both,SM,M,71.34,71.23,6.58,18
+Start + Neutral,SM,Q_0,70.73,70.79,7.41,20
+Random search,S,--,50.38,50.03,0.16,0

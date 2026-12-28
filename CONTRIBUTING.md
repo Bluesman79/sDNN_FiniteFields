@@ -1,7 +1,11 @@
 # Contributing
 
-For a reproducibility issue, include the commit, run mode, compiler version, relevant entries from `environment.json` and the first mismatch in `verification/status.json`. Remove local paths and identifying information from logs. A small failing example is usually enough.
+## Report an issue
 
-For a code change, keep the notebook filename and cell IDs stable. Explain which experiment or check changes. Run the quick subset, extract its ZIP and replay the saved results in a fresh kernel. Clear cell outputs before committing. For a change to the protocol, document and version the protocol change, use a fresh run label and compare a full run before updating any reference values.
+Please include the commit or release, run mode, software versions and the first failing cell or unexpected output. For a numerical issue, include the task, field, dimension, map identifier and label count where relevant. Describe whether the issue arose during training or when rebuilding a saved analysis. A short example is usually enough. Remove personal paths and identifying information from logs.
 
-Reference values should be traceable to the manuscript or an independent experiment archive. Explain differences in the pull request. Never adjust a reference solely to make a failing run pass.
+## Propose a change
+
+Keep the notebook self-contained. Training should generate its own data, and the analysis should compute results from the current run or the selected archive. Keep the notebook filename and existing cell IDs stable when possible.
+
+Run the quick subset, extract its ZIP and repeat the analysis in a fresh kernel. For changes to the experimental protocol, document the affected tasks, seeds and sample splits and start a full run with a fresh label. Describe any changes to the reported quantities. Keep local checkpoints, result archives and notebook outputs out of commits.
