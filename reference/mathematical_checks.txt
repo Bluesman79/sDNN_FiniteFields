@@ -1,0 +1,23 @@
+Python 3.10.22  NumPy 2.2.6
+45 odd primes through 199, plus [251, 257, 509, 3329, 3331]
+Verified both networks, the diagonal identity and the boundary counts on 23,130,994 input pairs.
+Verified 23,130,994 centred score and threshold pairs.
+Passed for 48 fields, 958,434 fibres and 476,572 rows up to sign.
+Verified 528 maps, 12,432 map–row states and 245,184 increment/reset comparisons.
+All 512 functions agree. Exactly 26 factor through one projection.
+q=127. Grid 16,129. Optimistic requirement at least 344,972.
+q=251. Grid 63,001. Optimistic requirement at least 383,789.
+q=257. Grid 66,049. Optimistic requirement at least 385,099.
+q=509. Grid 259,081. Optimistic requirement at least 422,289.
+Consistent-fit bound 3.40342813% (3.41% upwards).
+Verified all finite avoidance inequalities for populations 1 to 25.
+XOR 511 subsets passed.
+Magnitude 511 subsets passed.
+XOR expected exact fits with a fixed statistic 22.374398 out of 32.
+Magnitude expected exact fits with a fixed statistic 22.376135 out of 32.
+Selected directions [[1, 2], [1, 1]] and (a, b, tau) (1, 0, 1)
+Training errors 0. Full-grid errors at [[1, 2], [2, 1]]
+L1, cut 9. Integer maximum 390625/390625 (100.000000%). Modular maximum 301072/390625 (77.074432%).
+L2, cut 15. Integer maximum 373377/390625 (95.584512%). Modular maximum 283824/390625 (72.658944%).
+Table 8 and all 30 limits in Table 15 passed across 6,946,695 latent inputs.
+All arithmetic and enumeration checks passed.

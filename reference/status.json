@@ -1,0 +1,14 @@
+{
+  "mode": "full",
+  "records": 152832,
+  "expected_records": 152832,
+  "archive_match": true,
+  "archive_groups": 93,
+  "archive_matches": 93,
+  "archive_differences": [],
+  "manuscript_match": true,
+  "manuscript_entries": 861,
+  "manuscript_matches": 861,
+  "manuscript_differences": [],
+  "disc_check": "Disc at 1,500 labels across 128 maps gave 476,287 correct predictions out of 524,288 (90.8445358276%, rounded to 90.84%)."
+}

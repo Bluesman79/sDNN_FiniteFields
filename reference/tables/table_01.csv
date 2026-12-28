@@ -1,0 +1,7 @@
+task,min_dimension,positive_label_rule
+XOR,2,(u > floor(q/4)) XOR (v > floor(q/4))
+Disc,2,u^2 + v^2 <= floor(q^2 / (2*pi))
+Magnitude,2,u > v
+Product,2,"abs(centre(u*v, q)) > floor(q/4)"
+L1 ball,3,"sum_i abs(centre(z_i, q)) <= cut(q,d,1)"
+L2 ball,3,"sum_i abs(centre(z_i, q))^2 <= cut(q,d,2)"

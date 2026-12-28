@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite this software and the accompanying manuscript."
+type: software
+title: "sDNN_FiniteFields: Learning Coordinate Systems in Finite-Field Neural Networks"
+authors:
+  - family-names: Angelakis
+    given-names: Athanasios
+version: "1.0.0"
+license: MIT
+abstract: >-
+  CPU experiments for learning hidden linear coordinates in synthetic
+  classification problems over prime fields. The notebook tests direction
+  recovery, threshold selection and information loss under modular aggregation.
+keywords:
+  - finite fields
+  - neural networks
+  - representation learning
+  - sample complexity
+  - discrete optimisation
+  - reproducibility

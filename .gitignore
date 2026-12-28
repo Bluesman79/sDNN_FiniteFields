@@ -1,0 +1,18 @@
+# Local training state, exported results and notebook autosaves
+/Data/*
+!/Data/.gitkeep
+/Results/*
+!/Results/.gitkeep
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+*.so
+*.partial
+*.zip
+.venv/
+venv/
+.env
+.env.*
+.DS_Store
+.vscode/
+.idea/

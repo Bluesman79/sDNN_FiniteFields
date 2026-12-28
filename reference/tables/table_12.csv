@@ -1,0 +1,5 @@
+setting,maps,arms,fits
+Core,64,8,2048
+Pilot,32,3,384
+Direct,64,5,1280
+Spectral,32,3,384

@@ -1,0 +1,125 @@
+name: Reproducibility
+
+"on":
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quick:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      MPLBACKEND: Agg
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.10"
+          cache: pip
+      - name: Check compiler and install dependencies
+        run: |
+          g++ --version
+          python -m pip install -r requirements.txt
+          python -m pip check
+      - name: Train the quick subset and replay the exported notebook in a fresh process
+        shell: bash
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          for phase in fit replay; do
+            python -u - "$work" "$phase" <<'PY'
+          import json, os, shutil, sys, zipfile
+          from pathlib import Path
+          import nbformat
+          from IPython.core.interactiveshell import InteractiveShell
+          from PIL import Image
+          import numpy as np
+
+          root = Path(sys.argv[1])
+          replay = sys.argv[2] == "replay"
+          project = root / sys.argv[2]
+          source = Path("Notebooks/sDNN_All_Experiments.ipynb")
+          notebook = project / source
+          if not replay:
+              notebook.parent.mkdir(parents=True)
+              shutil.copyfile(source, notebook)
+              # Check that unrelated files stay out of the public package.
+              for directory in ('Data', 'Results', 'Notebooks'):
+                  (project / directory).mkdir(exist_ok=True)
+                  (project / directory / 'unrelated.csv').write_text('exclude me')
+          os.chdir(notebook.parent)
+          doc = nbformat.read(notebook, as_version=4)
+          nbformat.validate(doc)
+          code = [c for c in doc.cells if c.cell_type == "code"]
+          assert all(not c.outputs and c.execution_count is None for c in code)
+          config, = [c for c in code if "parameters" in c.metadata.get("tags", [])]
+          if replay:
+              assert "QUICK = True" in config.source
+              start, = [i for i, c in enumerate(code) if c.source.startswith("# ANALYSE SAVED RESULTS")]
+              code = code[start:]
+          else:
+              assert config.source.count("QUICK = False") == 1
+              config.source = config.source.replace("QUICK = False", "QUICK = True")
+
+          shell = InteractiveShell.instance()
+          for cell in code:
+              shell.run_cell(cell.source, store_history=True).raise_error()
+
+          if not replay:
+              archive, = (project / "Results").glob("*.zip")
+              with zipfile.ZipFile(archive) as z:
+                  assert z.testzip() is None
+                  names = z.namelist()
+                  assert len(names) == len(set(names))
+                  assert names.count(source.as_posix()) == 1
+                  for name in names:
+                      path = Path(name)
+                      assert not path.is_absolute() and ".." not in path.parts
+                      assert path.name != 'unrelated.csv'
+                      assert path.suffix not in {".so", ".cpp", ".partial", ".zip"}
+                      if name.startswith("Data/"):
+                          assert "/inputs/" in name and path.suffix in {".npz", ".csv"}
+                  z.extractall(root / "replay")
+              print("Quick export passed. Starting an isolated replay.")
+              sys.exit(0)
+
+          info = json.loads((project / "manifest.json").read_text())
+          assert info["mode"] == "quick"
+          run = info["run_name"]
+          original = project / "Results" / run
+          rebuilt = project / "Results" / ("rebuilt_" + run)
+          for folder in (original, rebuilt):
+              status = json.loads((folder / "verification/status.json").read_text())
+              assert status["mode"] == "quick" and status["records"] == 1184
+              assert status["archive_match"] and status["archive_matches"] == status["archive_groups"] == 17
+              assert status["manuscript_match"] is None
+          for name in ("archive_comparison.csv", "table_01.csv", "table_02.csv"):
+              relative = Path("verification") / name
+              assert (original / relative).read_bytes() == (rebuilt / relative).read_bytes(), name
+
+          figures = list(original.glob("*/*.png"))
+          assert len(figures) == 4
+          assert {p.stem for p in figures} == {"grids", "paired", "learning", "dimensions"}
+          for path in figures:
+              copy = rebuilt / "figures" / path.name
+              for image in (path, copy):
+                  assert image.with_suffix(".pdf").stat().st_size > 0
+              with Image.open(path) as a, Image.open(copy) as b:
+                  assert a.size == b.size and a.mode == b.mode
+                  assert all(abs(d - 300) < 0.1 for d in a.info["dpi"])
+                  # Allow minor changes in rasterisation from CSV rounding.
+                  changed = np.any(np.asarray(a.convert("RGB")) != np.asarray(b.convert("RGB")), axis=-1)
+                  assert changed.mean() < 0.001, (path.name, changed.mean())
+          print("Quick subset passed. Verified 1,184 records, 17 reference groups and four figures.")
+          PY
+          done

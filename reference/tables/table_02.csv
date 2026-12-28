@@ -1,0 +1,5 @@
+intervention,initial_W1,update_basis_Q,map_use
+Native,S,I,Neither
+Start,SM,I,Initial weights
+Moves,S,M,Update proposals
+Both,SM,M,Initial weights and update proposals
